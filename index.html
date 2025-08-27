@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeployMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-900">DeployMaster</h1>
+            <div class="flex items-center">
+                <a href="#" class="text-gray-600 hover:text-gray-900 mx-4">Docs</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 mx-4">Templates</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 mx-4">Blog</a>
+                <button class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700">Log In</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Connect to Git Provider -->
+        <section id="connect-git" class="bg-white p-8 rounded-lg shadow-lg text-center">
+            <h2 class="text-3xl font-bold mb-4">Deploy your next project in seconds</h2>
+            <p class="text-gray-600 mb-8">Connect to your favorite Git provider to get started.</p>
+            <div class="flex justify-center space-x-4">
+                <button class="bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg flex items-center hover:bg-gray-900 transition duration-300">
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
+                    Continue with GitHub
+                </button>
+                <!-- Add buttons for other providers like GitLab, Bitbucket -->
+            </div>
+        </section>
+
+        <!-- Repository Selection (Hidden by default) -->
+        <section id="select-repo" class="hidden mt-12 bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-6">Select a Repository</h2>
+            <div class="space-y-4">
+                <!-- Repo items will be dynamically inserted here -->
+                <div class="border border-gray-200 p-4 rounded-lg flex justify-between items-center">
+                    <div>
+                        <h3 class="font-semibold text-lg">my-awesome-project</h3>
+                        <p class="text-gray-500 text-sm">A very cool project about something.</p>
+                    </div>
+                    <button class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700">Deploy</button>
+                </div>
+                 <div class="border border-gray-200 p-4 rounded-lg flex justify-between items-center">
+                    <div>
+                        <h3 class="font-semibold text-lg">another-portfolio</h3>
+                        <p class="text-gray-500 text-sm">My personal portfolio website.</p>
+                    </div>
+                    <button class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700">Deploy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deployment Status (Hidden by default) -->
+        <section id="deployment-status" class="hidden mt-12 bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-6">Deployment Details</h2>
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-gray-900">Production: my-awesome-project</h3>
+                        <p class="text-green-600 font-semibold">Published</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-gray-600">
+                    <p><strong>URL:</strong> <a href="#" class="text-indigo-600 hover:underline">https://random-name-12345.deploymaster.app</a></p>
+                    <p><strong>Last updated:</strong> <span id="deploy-time"></span></p>
+                    <p><strong>Source:</strong> main @ <a href="#" class="text-indigo-600 hover:underline">abcdef1</a></p>
+                </div>
+                <div class="mt-6 border-t pt-6">
+                    <h4 class="font-semibold text-lg mb-4">Deployment Log</h4>
+                    <pre class="bg-gray-900 text-white text-sm rounded-lg p-4 overflow-x-auto"><code>[10:30:01] Build started
+[10:30:02] Cloning repository...
+[10:30:05] Installing dependencies...
+[10:30:25] Building project...
+[10:30:40] Build successful!
+[10:30:41] Deploying to global CDN...
+[10:30:50] Deployment complete.
+                    </code></pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Simple interaction logic
+        const connectGitSection = document.getElementById('connect-git');
+        const selectRepoSection = document.getElementById('select-repo');
+        const deploymentStatusSection = document.getElementById('deployment-status');
+        const deployTime = document.getElementById('deploy-time');
+
+        // Simulate connecting to Git
+        connectGitSection.querySelector('button').addEventListener('click', () => {
+            connectGitSection.classList.add('hidden');
+            selectRepoSection.classList.remove('hidden');
+        });
+
+        // Simulate selecting a repo and deploying
+        selectRepoSection.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                selectRepoSection.classList.add('hidden');
+                deploymentStatusSection.classList.remove('hidden');
+                deployTime.textContent = new Date().toLocaleString();
+            }
+        });
+    </script>
+
+</body>
+</html>
